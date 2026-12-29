@@ -4,7 +4,7 @@ import time
 import traceback
 from collections import defaultdict, deque
 
-from flask import Flask, jsonify, render_template, request
+from flask import Flask, jsonify, render_template, request, send_from_directory
 
 from src.analyzer import analyze
 from src.cases import CASES, case_brief, fallback_cases
@@ -77,6 +77,14 @@ def cases_page():
 @app.route("/")
 def index():
     return render_template("index.html")
+
+
+@app.route("/soksal")
+def soksal_page():
+    """속쌀 클렌징 티슈 사전예약 랜딩페이지 (검토기와 무관한 단독 페이지)."""
+    resp = send_from_directory(os.path.join(app.root_path, "pages"), "soksal.html")
+    resp.headers["Cache-Control"] = "no-cache"
+    return resp
 
 
 @app.route("/healthz")
